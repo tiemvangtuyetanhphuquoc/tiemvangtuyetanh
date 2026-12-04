@@ -1,1 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiến thức trang sức | Tiệm Vàng Tuyết Anh Phú Quốc</title>
+<meta name="description" content="Kiến thức về vàng, đá quý, kim hoàn và bảo quản trang sức cùng Tiệm Vàng Tuyết Anh Phú Quốc.">
+<link rel="icon" href="/favicon2.png">
+<link rel="canonical" href="https://tiemvangtuyetanhphuquoc.com/kien-thuc-trang-suc.html">
 
+<style>
+:root{
+--red:#780d1b;
+--gold:#c9a35d;
+--cream:#fffaf0;
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:white;color:#333;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+[hidden]{display:none!important}
+
+header{
+position:sticky;top:0;z-index:100;
+background:linear-gradient(125deg,#690817,#8f111e);
+border-bottom:3px solid var(--gold);
+padding:12px 20px;
+min-height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{
+color:#fff1d0;
+font-family:Georgia,serif;
+font-size:clamp(17px,4.5vw,27px);
+font-weight:bold;
+}
+
+.menu-button{
+background:none;border:0;
+color:#e9c67f;font-size:33px;
+}
+
+.overlay{
+display:none;position:fixed;
+inset:0;background:#0008;z-index:998;
+}
+
+.overlay.show{display:block}
+
+nav{
+position:fixed;top:0;left:0;
+width:85%;max-width:430px;
+height:100vh;height:100dvh;
+background:white;z-index:999;
+overflow-y:auto;
+transform:translateX(-105%);
+transition:transform .3s;
+}
+
+nav.show{transform:translateX(0)}
+
+.menu-heading{
+height:85px;display:flex;
+align-items:center;justify-content:center;
+border-bottom:1px solid #ddd;
+position:relative;color:#777;font-size:20px;
+}
+
+.close{
+position:absolute;right:22px;
+border:0;background:none;
+color:var(--red);font-size:39px;
+}
+
+.menu-item{
+display:flex;align-items:center;
+justify-content:space-between;
+width:100%;min-height:68px;
+padding:17px 20px;
+border:0;border-bottom:1px solid #ddd;
+background:white;font-size:20px;
+color:#222;text-align:left;
+}
+
+.submenu{display:none;background:#faf9f6}
+.submenu.show{display:block}
+
+.submenu a{
+display:block;padding:18px 30px;
+border-bottom:1px solid #ddd;
+color:var(--red);
+}
+
+.submenu span{
+display:block;color:#555;
+font-size:14px;margin-top:8px;
+}
+
+main{
+max-width:1050px;margin:auto;
+padding:35px 18px 65px;
+min-height:400px;
+}
+
+h1{
+color:var(--red);
+font-size:30px;line-height:1.4;
+}
+
+.article-list{
+display:flex;flex-direction:column;
+gap:40px;
+}
+
+.article-item{
+display:grid;
+grid-template-columns:180px minmax(0,1fr);
+gap:20px;text-align:left;
+background:white;border:0;
+padding:0;width:100%;
+}
+
+.article-item img,.placeholder{
+width:100%;aspect-ratio:1;
+object-fit:cover;border-radius:5px;
+}
+
+.placeholder{
+display:grid;place-items:center;
+background:var(--cream);
+color:var(--gold);font-size:35px;
+}
+
+.article-item h2{
+color:var(--red);
+font-size:23px;margin:0 0 10px;
+line-height:1.4;
+}
+
+.article-item p{
+font-size:16px;margin:0;color:#555;
+display:-webkit-box;
+-webkit-line-clamp:3;
+-webkit-box-orient:vertical;
+overflow:hidden;
+}
+
+.empty{
+text-align:center;color:#888;
+padding:45px 0;
+}
+
+.detail{
+max-width:850px;margin:auto;
+padding:30px 20px 60px;
+}
+
+.detail img{
+width:100%;border-radius:8px;
+margin:20px 0;
+}
+
+.article-body{
+white-space:pre-line;
+line-height:1.9;font-size:17px;
+}
+
+.back{
+background:white;
+border:1px solid var(--gold);
+color:var(--red);
+border-radius:25px;
+padding:12px 20px;
+}
+
+.contact{
+background:var(--cream);
+padding:50px 18px 65px;
+text-align:center;
+}
+
+.contact h2{
+color:var(--red);
+font-family:Georgia,serif;
+font-size:28px;
+}
+
+.gold-line{
+width:95px;height:2px;
+background:var(--gold);
+margin:25px auto 35px;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;max-width:950px;
+margin:30px auto;
+}
+
+.contact-grid a{
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+gap:15px;min-height:155px;
+border:1.5px solid var(--gold);
+border-radius:17px;
+color:var(--red);font-weight:bold;
+}
+
+.contact-icon{
+display:grid;place-items:center;
+width:61px;height:61px;
+border-radius:50%;
+background:var(--red);
+border:3px solid var(--gold);
+color:#f8db9c;font-size:28px;
+}
+
+footer{
+background:linear-gradient(135deg,#440611,#780c1d);
+color:#f5dfb0;text-align:center;
+padding:60px 20px 30px;
+border-top:4px solid var(--gold);
+}
+
+footer h2{
+font-family:Georgia,serif;
+margin-bottom:5px;
+font-size:30px;
+}
+
+footer p{font-size:14px}
+
+@media(max-width:600px){
+.article-item{
+grid-template-columns:125px minmax(0,1fr);
+gap:15px;
+}
+.article-item h2{font-size:19px}
+.article-item p{font-size:14px}
+}
+</style>
+</head>
+ <body>
+
+<header>
+<a class="brand" href="/">TUYẾT ANH • PHÚ QUỐC</a>
+<button class="menu-button" onclick="openMenu()" aria-label="Mở menu">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<nav id="sideMenu">
+
+<div class="menu-heading">
+Menu
+<button class="close" onclick="closeMenu()" aria-label="Đóng menu">×</button>
+</div>
+
+<a class="menu-item" href="/">TRANG CHỦ</a>
+
+<a class="menu-item" href="/index.html#about">GIỚI THIỆU</a>
+
+<a class="menu-item" href="/index.html#goldPrice">GIÁ VÀNG</a>
+
+<button class="menu-item" onclick="toggleProducts()">
+SẢN PHẨM
+<span id="plus">＋</span>
+</button>
+
+<div class="submenu" id="products">
+
+<a href="/index.html#gold24k">
+<strong>VÀNG 24K</strong>
+<span>Nhẫn • Vòng • Kiềng • Lắc • Dây chuyền • Mặt dây • Bông tai</span>
+</a>
+
+<a href="/index.html#gold750">
+<strong>VÀNG 750</strong>
+<span>Nhẫn • Vòng • Lắc • Dây chuyền • Mặt dây • Bông tai • Kiềng • Ximen</span>
+</a>
+
+<a href="/index.html#gold710">
+<strong>VÀNG 710</strong>
+<span>Nhẫn • Vòng • Lắc • Dây chuyền • Mặt dây • Bông tai • Kiềng • Ximen</span>
+</a>
+
+<a href="/index.html#gold610">
+<strong>VÀNG 610</strong>
+<span>Nhẫn • Vòng • Lắc • Dây chuyền • Mặt dây • Bông tai • Kiềng • Ximen</span>
+</a>
+
+<a href="/index.html#products">
+XEM TẤT CẢ SẢN PHẨM →
+</a>
+
+</div>
+
+<a class="menu-item" href="/index.html#pawn">
+DỊCH VỤ CẦM ĐỒ
+</a>
+
+<a class="menu-item" href="/kien-thuc-trang-suc.html" onclick="closeMenu()">
+KIẾN THỨC TRANG SỨC
+</a>
+
+<a class="menu-item" href="/tin-tuc.html">
+TIN TỨC &amp; SỰ KIỆN
+</a>
+
+<a class="menu-item" href="/index.html#contactPage">
+LIÊN HỆ
+</a>
+
+</nav>
+
+<!-- DANH SACH BAI VIET -->
+
+<main id="knowledgeList">
+
+<h1>Kiến thức trang sức</h1>
+
+<div class="article-list" id="articlesContainer"></div>
+
+<div class="empty" id="empty">
+Các bài viết kiến thức trang sức sẽ được cập nhật tại đây.
+</div>
+
+</main>
+
+<!-- CHI TIET BAI VIET -->
+
+<article class="detail" id="articleDetail" hidden>
+
+<button class="back" onclick="backToList()">
+← Quay lại kiến thức trang sức
+</button>
+
+<h1 id="detailTitle"></h1>
+
+<p id="detailDate"></p>
+
+<img id="detailImage" alt="" hidden>
+
+<div class="article-body" id="detailBody"></div>
+
+</article>
+
+<!-- LIEN HE -->
+
+<section class="contact">
+
+<p style="color:#ae8948;letter-spacing:4px;font-size:12px;font-weight:bold">
+KẾT NỐI CÙNG TUYẾT ANH
+</p>
+
+<h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+
+<div class="gold-line"></div>
+
+<p>Luôn sẵn lòng tư vấn và đồng hành cùng Quý khách.</p>
+
+<div class="contact-grid">
+
+<a href="https://www.facebook.com/share/1JVzv1kPuC/" target="_blank" rel="noopener">
+<span class="contact-icon">f</span>
+Facebook
+</a>
+
+<a href="https://www.tiktok.com/@tiemvangtuyetanhphuquoc" target="_blank" rel="noopener">
+<span class="contact-icon">♪</span>
+TikTok
+</a>
+
+<a href="tel:0933338661">
+<span class="contact-icon">☎</span>
+0933 338 661
+</a>
+
+<a href="tel:0919301072">
+<span class="contact-icon">☎</span>
+0919 301 072
+</a>
+
+</div>
+
+</section>
+
+<!-- CHAN TRANG -->
+
+<footer>
+
+<div style="font-size:46px">✦</div>
+
+<h2>TIỆM VÀNG TUYẾT ANH</h2>
+
+<div style="letter-spacing:6px;font-weight:bold">
+PHÚ QUỐC
+</div>
+
+<div class="gold-line"></div>
+
+<p style="font-family:Georgia,serif;font-size:22px;font-style:italic">
+Gìn giữ giá trị – Trọn vẹn niềm tin
+</p>
+
+<p style="letter-spacing:3px;font-weight:bold">
+THÀNH LẬP TỪ NĂM 2007
+</p>
+
+<p>331 Nguyễn Trung Trực, Dương Đông, Phú Quốc</p>
+
+<p>
+Thứ Hai – Thứ Bảy: 08:00 – 20:00
+<br>
+Chủ Nhật: 08:00 – 13:00
+</p>
+
+<hr style="border:0;border-top:1px solid #c9a35d">
+
+<p>© 2026 Tiệm Vàng Tuyết Anh – Phú Quốc</p>
+
+</footer> 
+
+<script>
+
+/* MENU */
+
+function openMenu(){
+document.getElementById("sideMenu").classList.add("show");
+document.getElementById("overlay").classList.add("show");
+document.body.style.overflow="hidden";
+}
+
+function closeMenu(){
+document.getElementById("sideMenu").classList.remove("show");
+document.getElementById("overlay").classList.remove("show");
+document.body.style.overflow="";
+}
+
+function toggleProducts(){
+const opened=document.getElementById("products").classList.toggle("show");
+document.getElementById("plus").textContent=opened?"−":"＋";
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+
+/* =================================
+THEM BAI VIET KIEN THUC TAI DAY
+================================= */
+
+const articles = [
+
+];
+
+/* HIEN THI DANH SACH BAI VIET */
+
+function renderArticles(){
+
+const container=document.getElementById("articlesContainer");
+
+container.replaceChildren();
+
+document.getElementById("empty").hidden=articles.length>0;
+
+articles.forEach((article,index)=>{
+
+const item=document.createElement("button");
+item.className="article-item";
+item.type="button";
+
+if(article.image){
+
+const img=document.createElement("img");
+img.src=article.image;
+img.alt=article.title;
+img.loading="lazy";
+item.appendChild(img);
+
+}else{
+
+const placeholder=document.createElement("span");
+placeholder.className="placeholder";
+placeholder.textContent="✦";
+item.appendChild(placeholder);
+
+}
+
+const info=document.createElement("div");
+
+const title=document.createElement("h2");
+title.textContent=article.title;
+
+const summary=document.createElement("p");
+summary.textContent=article.summary;
+
+info.append(title,summary);
+item.appendChild(info);
+
+item.onclick=()=>{
+location.hash="bai-viet-"+index;
+};
+
+container.appendChild(item);
+
+});
+
+}
+
+/* MO CHI TIET BAI VIET */
+
+function openArticle(index){
+
+const article=articles[index];
+
+if(!article)return;
+
+document.getElementById("knowledgeList").hidden=true;
+
+document.getElementById("articleDetail").hidden=false;
+
+document.getElementById("detailTitle").textContent=article.title;
+
+document.getElementById("detailDate").textContent=article.date||"";
+
+const img=document.getElementById("detailImage");
+
+img.hidden=!article.image;
+
+if(article.image){
+img.src=article.image;
+img.alt=article.title;
+}
+
+document.getElementById("detailBody").textContent=article.content;
+
+document.title=article.title+" | Tiệm Vàng Tuyết Anh";
+
+window.scrollTo(0,0);
+
+}
+
+/* QUAY LAI DANH SACH */
+
+function backToList(){
+location.hash="danh-sach";
+}
+
+function showList(){
+
+document.getElementById("articleDetail").hidden=true;
+
+document.getElementById("knowledgeList").hidden=false;
+
+document.title="Kiến thức trang sức | Tiệm Vàng Tuyết Anh Phú Quốc";
+
+window.scrollTo(0,0);
+
+}
+
+function handleHash(){
+
+const match=location.hash.match(/^#bai-viet-(\d+)$/);
+
+if(match&&articles[Number(match[1])]){
+openArticle(Number(match[1]));
+}else{
+showList();
+}
+
+}
+
+window.addEventListener("hashchange",handleHash);
+
+renderArticles();
+handleHash();
+
+</script>
+
+</body>
+</html>
+   
+  
