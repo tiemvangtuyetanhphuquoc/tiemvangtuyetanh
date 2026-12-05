@@ -298,6 +298,101 @@ gap:15px;
 .article-item h2{font-size:19px}
 .article-item p{font-size:14px}
 }
+ /* SLIDER HINH ANH BAI VIET */
+
+.gold-slider{
+  position:relative;
+  width:100%;
+  margin:20px 0;
+}
+
+.gold-slides{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  border-radius:8px;
+}
+
+.gold-slides::-webkit-scrollbar{
+  display:none;
+}
+
+.gold-slider .gold-slides img{
+  display:block;
+  flex:0 0 100%;
+  width:100%;
+  min-width:100%;
+  max-width:100%;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  scroll-snap-align:start;
+  margin:0;
+  background:#fff;
+}
+
+.gold-arrow{
+  position:absolute;
+  top:45%;
+  transform:translateY(-50%);
+  width:36px;
+  height:36px;
+  border:1px solid #c9a35d;
+  border-radius:50%;
+  background:#780d1b;
+  color:white;
+  font-size:23px;
+  z-index:2;
+  cursor:pointer;
+}
+
+.gold-prev{left:8px}
+.gold-next{right:8px}
+
+.gold-dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+}
+
+.gold-dot{
+  width:9px;
+  height:9px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#ddd;
+  cursor:pointer;
+}
+
+.gold-dot.active{
+  background:#780d1b;
+}
+
+.gold-table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:14px;
+}
+
+.gold-table th{
+  background:#780d1b;
+  color:#fff;
+  padding:10px;
+  border:1px solid #ddd;
+}
+
+.gold-table td{
+  padding:10px;
+  border:1px solid #ddd;
+}
+
+.gold-table tr:nth-child(even){
+  background:#fcf8ee;
+}
 </style>
 </head>
  <body>
@@ -1120,6 +1215,289 @@ content: `
 
 `
 }); 
+ /* BAI VIET SO 4 */
+
+articles.push({
+
+title: "Phân biệt các loại vàng trên thị trường – Kiến thức cần biết khi mua vàng",
+
+image: "/D8D8A258-794D-4652-96C1-97576109F688.jpeg",
+
+summary: "Tìm hiểu hàm lượng, đặc điểm và cách phân biệt vàng 9999, 980, 750, 710, 610 cùng các loại vàng phổ biến trên thị trường.",
+
+content: `
+
+<div class="gold-slider">
+
+<div class="gold-slides" onscroll="const s=this;s.parentElement.querySelectorAll('.gold-dot').forEach((d,i)=>d.classList.toggle('active',i===Math.round(s.scrollLeft/s.clientWidth)))">
+
+<img src="/D8D8A258-794D-4652-96C1-97576109F688.jpeg" alt="Các loại trang sức vàng phổ biến">
+
+<img src="/28C8FED3-AA7B-460C-B69A-8D480E7312DC.jpeg" alt="So sánh màu sắc và hàm lượng các loại vàng">
+
+</div>
+
+<button type="button" class="gold-arrow gold-prev" aria-label="Ảnh trước" onclick="const s=this.parentElement.querySelector('.gold-slides');s.scrollBy({left:-s.clientWidth,behavior:'smooth'})">‹</button>
+
+<button type="button" class="gold-arrow gold-next" aria-label="Ảnh tiếp theo" onclick="const s=this.parentElement.querySelector('.gold-slides');s.scrollBy({left:s.clientWidth,behavior:'smooth'})">›</button>
+
+<div class="gold-dots">
+
+<button type="button" class="gold-dot active" aria-label="Xem ảnh 1" onclick="this.parentElement.parentElement.querySelector('.gold-slides').scrollTo({left:0,behavior:'smooth'})"></button>
+
+<button type="button" class="gold-dot" aria-label="Xem ảnh 2" onclick="const s=this.parentElement.parentElement.querySelector('.gold-slides');s.scrollTo({left:s.clientWidth,behavior:'smooth'})"></button>
+
+</div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#777;">
+Vuốt sang trái hoặc phải để xem hình ảnh minh họa.
+</p>
+
+<p>Vàng không chỉ là kim loại quý mang giá trị tích lũy mà còn là chất liệu tạo nên những món trang sức tinh tế và sang trọng. Tuy nhiên, mỗi loại vàng lại có hàm lượng, màu sắc, độ cứng và đặc điểm sử dụng khác nhau.</p>
+
+<p>Hãy cùng Tiệm Vàng Tuyết Anh – Phú Quốc tìm hiểu các loại vàng phổ biến và cách phân biệt để lựa chọn trang sức phù hợp với nhu cầu của mình.</p>
+
+<h2>1. Tuổi vàng và Kara (K) là gì?</h2>
+
+<p>Tuổi vàng là cách gọi thể hiện hàm lượng vàng nguyên chất có trong sản phẩm. Kara (K) là đơn vị biểu thị độ tinh khiết của vàng dựa trên thang 24 phần.</p>
+
+<p>Vàng nguyên chất có đặc tính mềm và dẻo. Vì vậy, trong ngành kim hoàn, vàng thường được kết hợp với các kim loại như bạc, đồng, kẽm hoặc palladium để điều chỉnh độ cứng, màu sắc và khả năng chế tác trang sức.</p>
+
+<p>Hàm lượng vàng càng cao thì tỷ lệ vàng nguyên chất trong sản phẩm càng lớn.</p>
+
+<h2>2. Các loại vàng phổ biến trên thị trường</h2>
+
+<h3>Vàng 9999 và vàng 999 (24K)</h3>
+
+<p>Vàng 9999 chứa 99,99% vàng nguyên chất, trong khi vàng 999 chứa 99,9%. Cả hai đều thuộc phân hạng vàng 24K và thường được gọi là vàng ta.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Màu vàng đặc trưng, độ tinh khiết cao, mềm và dễ biến dạng khi chịu lực.</li>
+<li><strong>Ứng dụng:</strong> Nhẫn trơn, vàng tích lũy, vàng quà tặng và trang sức cưới.</li>
+</ul>
+
+<h3>Vàng 980 (vàng 9 tuổi 8)</h3>
+
+<p>Vàng 980 chứa 98% vàng nguyên chất và 2% thành phần khác.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Hàm lượng vàng cao, giữ được sắc vàng truyền thống và có thể cải thiện độ cứng so với vàng 9999.</li>
+<li><strong>Ứng dụng:</strong> Nhẫn, kiềng, vòng, lắc, dây chuyền và trang sức cưới.</li>
+</ul>
+
+<h3>Vàng 916 (22K)</h3>
+
+<p>Vàng 916 chứa 91,6% vàng nguyên chất.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Hàm lượng vàng cao, màu vàng đặc trưng, có khả năng chế tác linh hoạt.</li>
+<li><strong>Ứng dụng:</strong> Trang sức truyền thống, vòng tay, dây chuyền và trang sức cưới.</li>
+</ul>
+
+<h3>Vàng 750 (18K)</h3>
+
+<p>Vàng 750 chứa 75% vàng nguyên chất và 25% thành phần hợp kim khác. Đây là chất liệu phổ biến trong ngành trang sức cao cấp trên thế giới.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Cân bằng giữa hàm lượng vàng, độ bền và tính thẩm mỹ, phù hợp với các thiết kế tinh xảo.</li>
+<li><strong>Ứng dụng:</strong> Nhẫn cưới, trang sức đính kim cương, Moissanite, đá quý, vàng trắng và vàng hồng.</li>
+</ul>
+
+<h3>Vàng 710 (vàng 7 tuổi 1)</h3>
+
+<p>Vàng 710 chứa 71% vàng nguyên chất và 29% thành phần khác.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Hàm lượng vàng tương đối cao, mẫu mã đa dạng, phù hợp với nhu cầu sử dụng thường xuyên.</li>
+<li><strong>Ứng dụng:</strong> Nhẫn, vòng, lắc, dây chuyền, mặt dây chuyền và bông tai.</li>
+</ul>
+
+<h3>Vàng 610 (vàng 6 tuổi 1)</h3>
+
+<p>Vàng 610 chứa 61% vàng nguyên chất và 39% thành phần khác.</p>
+
+<ul>
+<li><strong>Đặc điểm:</strong> Khả năng chế tác đa dạng, phù hợp với nhiều thiết kế hiện đại và có chi phí nguyên liệu thấp hơn các dòng vàng có hàm lượng cao.</li>
+<li><strong>Ứng dụng:</strong> Nhẫn, bông tai, lắc tay, dây chuyền, charm và trang sức thời trang.</li>
+</ul>
+
+<h3>Vàng 585 (14K) và vàng 417 (10K)</h3>
+
+<p>Vàng 585 chứa 58,5% vàng nguyên chất, trong khi vàng 417 chứa 41,7%.</p>
+
+<p>Hai dòng vàng này thường được sử dụng trong trang sức thời trang nhờ khả năng chế tác đa dạng và chi phí nguyên liệu phù hợp với nhiều phân khúc khách hàng.</p>
+
+<h3>Bảng so sánh hàm lượng vàng</h3>
+
+<div style="overflow-x:auto;margin:20px 0;">
+
+<table class="gold-table">
+
+<thead>
+<tr>
+<th>Loại vàng</th>
+<th>Vàng nguyên chất</th>
+<th>Thành phần khác</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr><td>9999 (24K)</td><td>99,99%</td><td>0,01%</td></tr>
+
+<tr><td>999 (24K)</td><td>99,9%</td><td>0,1%</td></tr>
+
+<tr><td>990</td><td>99%</td><td>1%</td></tr>
+
+<tr><td>980</td><td>98%</td><td>2%</td></tr>
+
+<tr><td>958 (23K)</td><td>95,8%</td><td>4,2%</td></tr>
+
+<tr><td>916 (22K)</td><td>91,6%</td><td>8,4%</td></tr>
+
+<tr><td>875 (21K)</td><td>87,5%</td><td>12,5%</td></tr>
+
+<tr><td>833 (20K)</td><td>83,3%</td><td>16,7%</td></tr>
+
+<tr><td>750 (18K)</td><td>75%</td><td>25%</td></tr>
+
+<tr><td>710</td><td>71%</td><td>29%</td></tr>
+
+<tr><td>610</td><td>61%</td><td>39%</td></tr>
+
+<tr><td>585 (14K)</td><td>58,5%</td><td>41,5%</td></tr>
+
+<tr><td>417 (10K)</td><td>41,7%</td><td>58,3%</td></tr>
+
+<tr><td>375 (9K)</td><td>37,5%</td><td>62,5%</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<h2>3. Phân biệt vàng theo màu sắc và tên gọi</h2>
+
+<p>Ngoài hàm lượng vàng, trên thị trường còn có nhiều cách gọi dựa trên màu sắc, thành phần và công nghệ chế tác.</p>
+
+<ul>
+
+<li><strong>Vàng ta:</strong> Cách gọi phổ biến dành cho vàng có độ tinh khiết rất cao như vàng 9999 và 999.</li>
+
+<li><strong>Vàng tây:</strong> Hợp kim vàng với các kim loại khác, thường được sử dụng để chế tác trang sức.</li>
+
+<li><strong>Vàng vàng (Yellow Gold):</strong> Mang sắc vàng truyền thống, sang trọng và đặc trưng.</li>
+
+<li><strong>Vàng trắng (White Gold):</strong> Hợp kim vàng có màu trắng, thường được phủ Rhodium để tăng độ sáng bóng. Vàng trắng không phải bạch kim.</li>
+
+<li><strong>Vàng hồng (Rose Gold):</strong> Có sắc hồng đặc trưng nhờ thành phần đồng trong hợp kim.</li>
+
+<li><strong>Vàng Ý:</strong> Tên gọi thường gắn với nguồn gốc hoặc phong cách chế tác trang sức Italia, không mặc định một tuổi vàng cụ thể.</li>
+
+<li><strong>Vàng non:</strong> Cách gọi thông dụng không thể hiện một hàm lượng vàng cố định.</li>
+
+<li><strong>Vàng mỹ ký:</strong> Trang sức thời trang thường được chế tạo từ các kim loại khác và có thể được phủ màu vàng.</li>
+
+<li><strong>Vàng mạ:</strong> Sản phẩm có lớp vàng phủ bên ngoài vật liệu nền, không đồng nghĩa với trang sức được chế tác hoàn toàn từ hợp kim vàng.</li>
+
+<li><strong>Vàng 3D, 5D:</strong> Tên gọi liên quan đến công nghệ chế tác, không quyết định hàm lượng vàng.</li>
+
+</ul>
+
+<p>Màu sắc không quyết định tuổi vàng. Vàng vàng 750, vàng trắng 750 và vàng hồng 750 đều có cùng hàm lượng vàng công bố là 75%.</p>
+
+<h2>4. Cách nhận biết và phân biệt các loại vàng</h2>
+
+<h3>Quan sát màu sắc</h3>
+
+<p>Vàng 9999, 999 và 980 thường có sắc vàng đặc trưng của vàng có hàm lượng cao. Trong khi đó, vàng 750, 710 và 610 có thể mang nhiều sắc độ khác nhau tùy thành phần hợp kim và lớp phủ bề mặt.</p>
+
+<p>Tuy nhiên, không thể xác định chính xác tuổi vàng chỉ bằng mắt thường.</p>
+
+<h3>Kiểm tra ký hiệu trên trang sức</h3>
+
+<p>Các ký hiệu như 9999, 999, 980, 750, 710, 610 hoặc 18K thường được khắc tại mặt trong của nhẫn, mặt sau trang sức hoặc móc khóa dây chuyền, lắc tay.</p>
+
+<p>Đây là cách đơn giản để nhận biết hàm lượng vàng được công bố. Tuy nhiên, ký hiệu không thay thế kết quả kiểm định thực tế.</p>
+
+<h3>Nhận biết qua độ cứng</h3>
+
+<p>Vàng có độ tinh khiết cao thường mềm và dẻo hơn vàng hợp kim. Vàng 750, 710 và 610 thường có độ cứng phù hợp với nhiều thiết kế trang sức hiện đại.</p>
+
+<p>Không nên cắn, bẻ hoặc cào xước sản phẩm để thử vàng vì có thể làm hư hỏng trang sức.</p>
+
+<h3>Sử dụng đá thử vàng và dung dịch chuyên dụng</h3>
+
+<p>Đây là phương pháp truyền thống trong ngành kim hoàn, sử dụng đá thử, dung dịch chuyên dụng và mẫu vàng đối chứng để đánh giá sơ bộ tuổi vàng.</p>
+
+<p>Phương pháp này cần được thực hiện bởi người có chuyên môn.</p>
+
+<h3>Kiểm định bằng máy quang phổ XRF</h3>
+
+<p>Máy quang phổ huỳnh quang tia X (XRF) có khả năng phân tích hàm lượng vàng và các kim loại khác trong sản phẩm một cách nhanh chóng, thường không gây hư hỏng trang sức.</p>
+
+<p>Tuy nhiên, kết quả chủ yếu phản ánh thành phần tại vùng bề mặt được đo. Khi cần xác định chính xác hàm lượng vàng, có thể phải sử dụng phương pháp kiểm định chuyên sâu hơn như Fire Assay trên mẫu đại diện. Đây là phương pháp phá hủy mẫu.</p>
+
+<h2>5. Những hiểu lầm thường gặp về vàng</h2>
+
+<p><strong>Vàng 980 có phải vàng 24K không?</strong></p>
+
+<p>Không. Vàng 980 chứa 98% vàng nguyên chất, trong khi phân hạng 24K yêu cầu hàm lượng tối thiểu 99,9%.</p>
+
+<p><strong>Vàng 710 có phải vàng 18K không?</strong></p>
+
+<p>Không. Vàng 710 chứa 71% vàng nguyên chất, còn vàng 18K yêu cầu hàm lượng tối thiểu 75%.</p>
+
+<p><strong>Vàng 610 có phải vàng giả không?</strong></p>
+
+<p>Không. Vàng 610 là hợp kim chứa 61% vàng nguyên chất. Sản phẩm đáp ứng đúng hàm lượng công bố không phải vàng giả chỉ vì có tuổi vàng thấp hơn.</p>
+
+<p><strong>Vàng bị xuống màu có phải vàng giả không?</strong></p>
+
+<p>Không nhất thiết. Thành phần hợp kim, mồ hôi, mỹ phẩm, hóa chất và môi trường sử dụng đều có thể ảnh hưởng đến màu sắc trang sức.</p>
+
+<p><strong>Tại sao trang sức cùng trọng lượng lại có giá khác nhau?</strong></p>
+
+<p>Giá trang sức phụ thuộc vào hàm lượng vàng, giá vàng tại thời điểm giao dịch, tiền công chế tác, thiết kế và đá quý đính kèm.</p>
+
+<h2>6. Nên lựa chọn loại vàng nào?</h2>
+
+<p>Tùy theo nhu cầu sử dụng, khách hàng có thể lựa chọn:</p>
+
+<ul>
+
+<li><strong>Tích lũy tài sản:</strong> Vàng 9999, 999.</li>
+
+<li><strong>Trang sức cưới truyền thống:</strong> Vàng 9999, 999, 980.</li>
+
+<li><strong>Trang sức cao cấp, đính đá quý:</strong> Vàng 750.</li>
+
+<li><strong>Trang sức sử dụng hằng ngày:</strong> Vàng 750, 710, 610.</li>
+
+<li><strong>Trang sức thời trang:</strong> Vàng 610, 585, 417.</li>
+
+</ul>
+
+<p>Khi mua vàng, khách hàng nên kiểm tra hàm lượng vàng, trọng lượng, tiền công, hóa đơn và chính sách thu mua, đổi trả của cửa hàng để đảm bảo quyền lợi.</p>
+
+<h2>Kết luận</h2>
+
+<p>Mỗi loại vàng đều có những đặc điểm, giá trị và ưu điểm riêng. Việc hiểu rõ hàm lượng vàng và cách phân biệt các loại vàng sẽ giúp khách hàng tự tin hơn khi lựa chọn trang sức phù hợp với nhu cầu, sở thích và ngân sách.</p>
+
+<p>Tiệm Vàng Tuyết Anh – Phú Quốc luôn hướng đến sự minh bạch về chất lượng, hàm lượng vàng và thông tin sản phẩm, mang đến sự an tâm cho quý khách hàng khi lựa chọn trang sức.</p>
+
+<hr style="border:0;border-top:1px solid #c9a35d;margin:24px 0;">
+
+<p style="font-style:italic;">
+<strong>Lưu ý:</strong> Nội dung được Tiệm Vàng Tuyết Anh – Phú Quốc tổng hợp nhằm chia sẻ kiến thức về các loại vàng, hàm lượng vàng và phương pháp nhận biết tuổi vàng. Màu sắc, độ cứng và hình dáng bên ngoài chỉ mang tính tham khảo, không thể thay thế kết quả kiểm định hàm lượng vàng bằng phương pháp chuyên dụng.
+</p>
+
+<p style="font-size:14px;color:#777;line-height:1.8;">
+Hình ảnh trong bài viết bao gồm hình ảnh được tạo bằng công nghệ AI và hình ảnh tham khảo, chỉ nhằm mục đích minh họa kiến thức, không đại diện cho sản phẩm thực tế tại Tiệm Vàng Tuyết Anh – Phú Quốc.
+</p>
+
+`
+});
 /* HIEN THI DANH SACH BAI VIET */
 
 function renderArticles(){
