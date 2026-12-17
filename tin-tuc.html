@@ -1308,22 +1308,167 @@ function renderArticles() {
     card.setAttribute("role","button");
 
    
+   
     if(article.image) {
+
       const img = document.createElement("img");
       img.src = article.image;
       img.alt = article.title || "Ảnh tin tức";
       img.loading = "lazy";
 
-      if (article.date === "18/12/2026") {
-        img.style.objectFit = "contain";
-        img.style.background = "#fffaf0";
-      }
+      if(article.date === "18/12/2026" && position === 0) {
 
-      img.onerror = function() {
-        this.style.display = "none";
-      };
-      card.appendChild(img);
+        const cover = document.createElement("div");
+
+        cover.style.cssText = `
+          display: grid;
+          grid-template-columns: 29% 42% 29%;
+          width: 100%;
+          aspect-ratio: 16/9;
+          overflow: hidden;
+          background: linear-gradient(
+            135deg,
+            #460610,
+            #a31625,
+            #590711
+          );
+          container-type: inline-size;
+        `;
+
+        function createTetSide(topText, bottomText) {
+
+          const side = document.createElement("div");
+
+          side.style.cssText = `
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            min-width: 0;
+            min-height: 0;
+            padding: 5px 2px;
+            margin: 5px;
+            border: 1px solid #c9a35d;
+            border-radius: 6px;
+            color: #ffe3a0;
+            text-align: center;
+            background: radial-gradient(
+              ellipse at center,
+              #a31525,
+              #650916
+            );
+          `;
+
+          side.innerHTML = `
+            <div style="
+              font-size: 8cqw;
+              line-height: 1;
+              filter: drop-shadow(0 2px 3px #35040a);
+            ">🏮</div>
+
+            <div style="
+              font-family: Georgia, serif;
+              font-weight: bold;
+              line-height: 1.5;
+              text-shadow: 0 2px 3px #35040a;
+            ">
+              <div style="
+                font-size: 4.5cqw;
+                letter-spacing: 1px;
+              ">${topText}</div>
+
+              <div style="
+                font-size: 3.1cqw;
+                white-space: nowrap;
+              ">${bottomText}</div>
+
+              <div style="
+                width: 70%;
+                height: 1px;
+                margin: 5px auto;
+                background: #c9a35d;
+              "></div>
+            </div>
+
+            <svg viewBox="0 0 100 60"
+              style="width: 55%; max-width: 100px;">
+
+              <path
+                d="M10 25 Q25 38 30 15
+                   Q50 2 70 15
+                   Q75 38 90 25
+                   L80 48 Q50 60 20 48 Z"
+                fill="#e6b64e"
+                stroke="#ffe7a0"
+                stroke-width="2"/>
+
+              <ellipse
+                cx="50" cy="22"
+                rx="23" ry="12"
+                fill="#ffe49a"/>
+
+              <path
+                d="M22 43 Q50 53 78 43"
+                fill="none"
+                stroke="#b57b20"
+                stroke-width="2"/>
+
+            </svg>
+
+            <span style="
+              position: absolute;
+              bottom: 2px;
+              left: 3px;
+              font-size: 4cqw;
+              color: #efcb73;
+            ">✿</span>
+
+            <span style="
+              position: absolute;
+              right: 3px;
+              top: 35%;
+              font-size: 3cqw;
+              color: #efcb73;
+            ">✦</span>
+          `;
+
+          return side;
+        }
+
+        img.style.cssText = `
+          display: block;
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          aspect-ratio: auto;
+          object-fit: contain;
+          object-position: center;
+        `;
+
+        cover.appendChild(
+          createTetSide("XUÂN", "TÀI LỘC")
+        );
+
+        cover.appendChild(img);
+
+        cover.appendChild(
+          createTetSide("TẾT", "AN KHANG")
+        );
+
+        card.appendChild(cover);
+
+      } else {
+
+        img.onerror = function() {
+          this.style.display = "none";
+        };
+
+        card.appendChild(img);
+
+      }
     }
+
 
 
     const content = document.createElement("div");
