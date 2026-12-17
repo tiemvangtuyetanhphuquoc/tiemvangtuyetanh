@@ -677,6 +677,107 @@ body.menu-locked {
 }
 
 </style>
+ 
+/* GIAO DIEN DANH SACH TIN TUC HANG NGANG */
+
+.news-grid {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* CAC BAI VIET THUONG */
+
+.news-card:not(.featured) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+/* ANH NAM BEN TRAI */
+
+.news-card:not(.featured) img {
+  width: 35%;
+  flex: 0 0 35%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* NOI DUNG NAM BEN PHAI */
+
+.news-card:not(.featured) .news-card-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+/* TIEU DE BAI VIET */
+
+.news-card:not(.featured) h3 {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 6px 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* AN MO TA DAI CUA BAI VIET CU */
+
+.news-card:not(.featured) p {
+  display: none;
+}
+
+/* NGAY DANG */
+
+.news-card:not(.featured) time {
+  font-size: 12px;
+  color: #aa8649;
+}
+
+/* NUT XEM CHI TIET */
+
+.news-card:not(.featured) .read-more {
+  font-size: 11px;
+}
+
+/* GIU NGUYEN BAI VIET NOI BAT */
+
+.news-card.featured {
+  display: block;
+  grid-column: 1/-1;
+}
+
+/* GIAO DIEN MAY TINH */
+
+@media (min-width: 768px) {
+  .news-card:not(.featured) {
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .news-card:not(.featured) img {
+    width: 28%;
+    flex: 0 0 28%;
+  }
+
+  .news-card:not(.featured) h3 {
+    font-size: 22px;
+  }
+
+  .news-card:not(.featured) time {
+    font-size: 14px;
+  }
+
+  .news-card:not(.featured) .read-more {
+    font-size: 13px;
+  }
+}
+ 
 </head>
 
 <body>
