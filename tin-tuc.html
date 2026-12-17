@@ -1204,16 +1204,24 @@ function renderArticles() {
     card.tabIndex = 0;
     card.setAttribute("role","button");
 
+   
     if(article.image) {
       const img = document.createElement("img");
       img.src = article.image;
       img.alt = article.title || "Ảnh tin tức";
       img.loading = "lazy";
+
+      if (article.date === "18/12/2026") {
+        img.style.objectFit = "contain";
+        img.style.background = "#fffaf0";
+      }
+
       img.onerror = function() {
         this.style.display = "none";
       };
       card.appendChild(img);
     }
+
 
     const content = document.createElement("div");
     content.className = "news-card-content";
@@ -1282,11 +1290,18 @@ function openArticle(index) {
 
   slider.hidden = images.length === 0;
 
+
   images.forEach((src, i) => {
     const img = document.createElement("img");
     img.src = src;
     img.alt = "Hình ảnh bài viết " + (i + 1);
     img.loading = "lazy";
+
+    if (article.date === "18/12/2026") {
+      img.style.objectFit = "contain";
+      img.style.background = "#fffaf0";
+    }
+
     slides.appendChild(img);
 
     const dot = document.createElement("span");
