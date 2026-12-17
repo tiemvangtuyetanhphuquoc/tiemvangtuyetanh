@@ -1519,7 +1519,36 @@ function openArticle(index) {
   document.getElementById("detailTitle").textContent = article.title || "";
   document.getElementById("detailDate").textContent = article.date || "";
   document.getElementById("detailBody").textContent = article.content || "";
+if (article.date === "18/12/2026") {
+  document.getElementById("detailBody").insertAdjacentHTML("beforeend", `
+    <div style="margin-top:35px;padding:15px;border:1.5px solid #c9a35d;border-radius:15px;background:#fffaf0;text-align:center;">
 
+      <h2 style="color:#780d1b;font-family:Georgia,serif;">
+        VIDEO LỊCH XUÂN 2027
+      </h2>
+
+      <div class="gold-line"></div>
+
+      <video
+        src="/1KA1N2JL5_D1IN3V.mov"
+        poster="/IMG_8961.jpeg"
+        controls
+        playsinline
+        preload="none"
+        style="display:block;width:100%;max-width:420px;aspect-ratio:9/16;object-fit:contain;border-radius:12px;margin:auto;background:#fffaf0;">
+      </video>
+
+      <h3 style="color:#780d1b;font-family:Georgia,serif;">
+        Xuân tài lộc – Tết an khang
+      </h3>
+
+      <p style="color:#aa8649;">
+        Gìn giữ giá trị – Trọn vẹn niềm tin
+      </p>
+
+    </div>
+  `);
+}
   /* VIDEO LICH XUAN 2027 */
 
   if (article.date === "18/12/2026") {
